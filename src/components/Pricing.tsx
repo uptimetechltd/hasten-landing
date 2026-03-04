@@ -45,11 +45,11 @@ export function Pricing() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center max-w-6xl mx-auto">
-          
+
           {/* Starter */}
-          <div 
+          <div
             ref={el => el && (cardsRef.current[0] = el)}
-            className="bg-ink border border-mist/10 rounded-[2rem] p-8 shadow-sm flex flex-col h-full"
+            className="bg-ink border border-white/[0.06] rounded-[2rem] p-8 shadow-sm flex flex-col h-full"
           >
             <div className="mb-8">
               <div className="font-sans font-bold text-chalk text-xl mb-2">Starter</div>
@@ -59,7 +59,7 @@ export function Pricing() {
                 <span className="text-lg text-mist ml-1">+ ₦<StatCounter endValue={50} />/txn</span>
               </div>
             </div>
-            
+
             <div className="flex-1">
               <ul className="flex flex-col gap-4 mb-8">
                 {['All payment channels', 'Standard support', 'Basic analytics', 'Next-day settlement'].map((feature, i) => (
@@ -70,21 +70,21 @@ export function Pricing() {
                 ))}
               </ul>
             </div>
-            
-            <button className="w-full btn-magnetic bg-void hover:bg-mist/10 text-chalk font-sans font-bold text-sm px-6 py-3.5 rounded-full transition-colors border border-mist/20">
+
+            <button className="w-full btn-magnetic bg-void hover:bg-white/5 text-chalk font-sans font-bold text-sm px-6 py-3.5 rounded-full transition-colors border border-white/[0.1]">
               Get Started
             </button>
           </div>
 
           {/* Growth (Middle) */}
-          <div 
+          <div
             ref={el => el && (cardsRef.current[1] = el)}
-            className="bg-void border border-mist/20 rounded-[2.5rem] p-10 shadow-xl flex flex-col h-full relative md:scale-105 z-10 ring-1 ring-ocean/30"
+            className="bg-void border border-white/[0.1] rounded-[2.5rem] p-10 shadow-xl flex flex-col h-full relative md:scale-105 z-10 ring-1 ring-ocean/30"
           >
             <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-ocean text-chalk font-sans font-bold text-[10px] tracking-widest uppercase px-4 py-1.5 rounded-full">
               Most Popular
             </div>
-            
+
             <div className="mb-8">
               <div className="font-sans font-bold text-chalk text-2xl mb-2">Growth</div>
               <div className="font-sans text-mist text-sm mb-6">For scaling businesses</div>
@@ -93,7 +93,7 @@ export function Pricing() {
                 <span className="text-xl text-mist ml-1">+ ₦<StatCounter endValue={30} />/txn</span>
               </div>
             </div>
-            
+
             <div className="flex-1">
               <ul className="flex flex-col gap-4 mb-8">
                 {['Everything in Starter', 'Priority 24/7 support', 'Advanced transaction routing', 'Real-time webhooks', 'Instant settlement'].map((feature, i) => (
@@ -104,23 +104,23 @@ export function Pricing() {
                 ))}
               </ul>
             </div>
-            
+
             <button className="w-full btn-magnetic bg-chalk hover:bg-mist text-void font-sans font-bold text-sm px-6 py-4 rounded-full transition-colors shadow-lg">
               Start Building
             </button>
           </div>
 
           {/* Enterprise */}
-          <div 
+          <div
             ref={el => el && (cardsRef.current[2] = el)}
-            className="bg-ink border border-mist/10 rounded-[2rem] p-8 shadow-sm flex flex-col h-full"
+            className="bg-ink border border-white/[0.06] rounded-[2rem] p-8 shadow-sm flex flex-col h-full"
           >
             <div className="mb-8">
               <div className="font-sans font-bold text-chalk text-xl mb-2">Enterprise</div>
               <div className="font-sans text-mist text-sm mb-6">For scale</div>
               <div className="font-mono text-chalk text-3xl font-medium tracking-tight">Custom</div>
             </div>
-            
+
             <div className="flex-1">
               <ul className="flex flex-col gap-4 mb-8">
                 {['Everything in Growth', 'Dedicated account manager', 'Custom SLA', 'Volume discounts', 'White-label checkout'].map((feature, i) => (
@@ -131,7 +131,7 @@ export function Pricing() {
                 ))}
               </ul>
             </div>
-            
+
             <button className="w-full btn-magnetic bg-transparent hover:bg-mist/10 text-ocean font-sans font-bold text-sm px-6 py-3.5 rounded-full transition-colors border border-ocean/30 flex items-center justify-center gap-2">
               Talk to us <span>&rarr;</span>
             </button>
@@ -145,20 +145,20 @@ export function Pricing() {
 
 function StatCounter({ endValue, prefix = '', suffix = '', decimals = 0 }: { endValue: number, prefix?: string, suffix?: string, decimals?: number }) {
   const countRef = useRef<HTMLSpanElement>(null);
-  
+
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.fromTo(countRef.current, 
-        { innerHTML: 0 }, 
-        { 
-          innerHTML: endValue, 
-          duration: 2, 
+      gsap.fromTo(countRef.current,
+        { innerHTML: 0 },
+        {
+          innerHTML: endValue,
+          duration: 2,
           ease: "power3.out",
           scrollTrigger: {
             trigger: countRef.current,
             start: "top 95%"
           },
-          onUpdate: function() {
+          onUpdate: function () {
             if (countRef.current) {
               countRef.current.innerHTML = Number(this.targets()[0].innerHTML).toFixed(decimals);
             }

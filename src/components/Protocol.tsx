@@ -85,7 +85,7 @@ function ProtocolCard({ step, title, description, Visual, zIndex }: any) {
     >
       <div className="w-full max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
         <div className="order-2 lg:order-1">
-          <div className="w-full aspect-square max-w-md mx-auto relative rounded-[2.5rem] bg-ink border border-ocean/15 overflow-hidden flex items-center justify-center">
+          <div className="w-full aspect-square max-w-md mx-auto relative rounded-[2.5rem] bg-ink border border-white/[0.06] overflow-hidden flex items-center justify-center">
             <Visual />
           </div>
         </div>

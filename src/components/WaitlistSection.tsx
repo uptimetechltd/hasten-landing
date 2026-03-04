@@ -136,7 +136,7 @@ export function WaitlistSection() {
                                     placeholder="you@company.com"
                                     required
                                     disabled={state === 'loading'}
-                                    className="w-full bg-ink border border-mist/20 focus:border-ocean/60 rounded-full px-6 py-4 font-sans text-chalk text-sm placeholder:text-mist/40 outline-none transition-colors duration-200 disabled:opacity-60"
+                                    className="w-full bg-ink border border-white/[0.1] focus:border-ocean/60 rounded-full px-6 py-4 font-sans text-chalk text-sm placeholder:text-mist/40 outline-none transition-colors duration-200 disabled:opacity-60"
                                 />
                             </div>
                             <button
@@ -172,9 +172,9 @@ export function WaitlistSection() {
                 {/* Social proof footer */}
                 <div className="waitlist-element mt-12 flex items-center justify-center gap-6 text-mist/50 text-xs font-sans">
                     <span>No spam, ever.</span>
-                    <span className="w-px h-3 bg-mist/20" />
+                    <span className="w-px h-3 bg-white/10" />
                     <span>Unsubscribe anytime.</span>
-                    <span className="w-px h-3 bg-mist/20" />
+                    <span className="w-px h-3 bg-white/10" />
                     <span>Early access guaranteed.</span>
                 </div>
             </div>
@@ -196,7 +196,7 @@ function SuccessCard({ position, onReset }: { position: number | null; onReset: 
     return (
         <div
             ref={cardRef}
-            className="max-w-lg mx-auto bg-ink border border-ocean/20 rounded-3xl p-8 flex flex-col items-center gap-4"
+            className="max-w-lg mx-auto bg-ink border border-white/[0.08] rounded-3xl p-8 flex flex-col items-center gap-4"
         >
             <div className="w-14 h-14 rounded-full bg-signal/10 border border-signal/30 flex items-center justify-center">
                 <CheckCircle2 size={28} className="text-signal" />
@@ -239,7 +239,7 @@ function DuplicateCard({ onReset }: { onReset: () => void }) {
     return (
         <div
             ref={cardRef}
-            className="max-w-lg mx-auto bg-ink border border-ocean/20 rounded-3xl p-8 flex flex-col items-center gap-4"
+            className="max-w-lg mx-auto bg-ink border border-white/[0.08] rounded-3xl p-8 flex flex-col items-center gap-4"
         >
             <div className="w-14 h-14 rounded-full bg-ocean/10 border border-ocean/30 flex items-center justify-center">
                 <CheckCircle2 size={28} className="text-ocean" />

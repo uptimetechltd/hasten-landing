@@ -3,10 +3,10 @@
 @theme {
   --color-ocean: #0099B8;
   --color-pulse: #00C4DE;
-  --color-void: #060E1A;
-  --color-chalk: #F4F7FA;
-  --color-ink: #0D1F33;
-  --color-mist: #B8D4DC;
+  --color-void: #09090B;
+  --color-chalk: #FAFAFA;
+  --color-ink: #18181B;
+  --color-mist: #A1A1AA;
   --color-signal: #00E5A0;
 
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
@@ -15,8 +15,13 @@
 }
 
 @keyframes shimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
 }
 
 body {
@@ -47,25 +52,21 @@ body {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent,
-    transparent 2px,
-    rgba(0, 0, 0, 0.03) 2px,
-    rgba(0, 0, 0, 0.03) 4px
-  );
+  background: repeating-linear-gradient(to bottom,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.03) 2px,
+      rgba(0, 0, 0, 0.03) 4px);
   z-index: 10;
 }
 
 /* Dark section scanlines */
 .dark-section .scanlines {
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent,
-    transparent 2px,
-    rgba(255, 255, 255, 0.02) 2px,
-    rgba(255, 255, 255, 0.02) 4px
-  );
+  background: repeating-linear-gradient(to bottom,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.02) 2px,
+      rgba(255, 255, 255, 0.02) 4px);
 }
 
 /* Magnetic Button Base */
@@ -74,6 +75,7 @@ body {
   overflow: hidden;
   transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
+
 .btn-magnetic:hover {
   transform: scale(1.02);
 }
@@ -82,15 +84,18 @@ body {
 ::-webkit-scrollbar {
   width: 8px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--color-void);
 }
+
 ::-webkit-scrollbar-thumb {
   background: var(--color-ocean);
   border-radius: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   ::before,
   ::after {

@@ -34,14 +34,14 @@ export function Features() {
   return (
     <section ref={sectionRef} className="py-32 bg-void dark-section relative overflow-hidden">
       <div className="scanlines"></div>
-      
+
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          
+
           {/* Card 1: Diagnostic Shuffler */}
-          <div 
+          <div
             ref={el => el && (cardsRef.current[0] = el)}
-            className="bg-ink border border-mist/10 rounded-[2.5rem] p-8 flex flex-col h-[500px] relative overflow-hidden group"
+            className="bg-ink border border-white/[0.06] rounded-[2.5rem] p-8 flex flex-col h-[500px] relative overflow-hidden group"
           >
             <div className="flex-1 relative">
               <DiagnosticShuffler />
@@ -55,19 +55,19 @@ export function Features() {
           </div>
 
           {/* Card 2: Telemetry Typewriter */}
-          <div 
+          <div
             ref={el => el && (cardsRef.current[1] = el)}
-            className="bg-ink border border-mist/10 rounded-[2.5rem] p-8 flex flex-col h-[500px] relative overflow-hidden group"
+            className="bg-ink border border-white/[0.06] rounded-[2.5rem] p-8 flex flex-col h-[500px] relative overflow-hidden group"
           >
             <div className="absolute top-6 right-6 flex items-center gap-2 bg-void/50 border border-ocean/20 rounded-full px-3 py-1.5">
               <div className="w-2 h-2 rounded-full bg-signal animate-pulse"></div>
               <span className="font-mono text-signal text-[10px] tracking-wider font-bold">LIVE FEED</span>
             </div>
-            
+
             <div className="flex-1 relative mt-12">
               <TelemetryTypewriter />
             </div>
-            
+
             <div className="mt-auto pt-8">
               <h3 className="font-sans font-bold text-chalk text-2xl tracking-tight mb-3">Sub-200ms. Every event.</h3>
               <p className="font-sans text-mist text-sm leading-relaxed">
@@ -77,14 +77,14 @@ export function Features() {
           </div>
 
           {/* Card 3: Cursor Protocol Scheduler */}
-          <div 
+          <div
             ref={el => el && (cardsRef.current[2] = el)}
-            className="bg-ink border border-mist/10 rounded-[2.5rem] p-8 flex flex-col h-[500px] relative overflow-hidden group"
+            className="bg-ink border border-white/[0.06] rounded-[2.5rem] p-8 flex flex-col h-[500px] relative overflow-hidden group"
           >
             <div className="flex-1 relative">
               <CursorProtocol />
             </div>
-            
+
             <div className="mt-auto pt-8">
               <h3 className="font-sans font-bold text-chalk text-2xl tracking-tight mb-3">Live in 10 minutes.</h3>
               <p className="font-sans text-mist text-sm leading-relaxed">
@@ -103,7 +103,7 @@ export function Features() {
 
 function DiagnosticShuffler() {
   const containerRef = useRef<HTMLDivElement>(null);
-  
+
   const cards = [
     { type: 'Card', amount: 45000, prefix: '₦', suffix: '.00', status: 'SETTLED', color: 'text-signal' },
     { type: 'Transfer', amount: 230, prefix: '$', suffix: '.00', status: 'PROCESSING', color: 'text-ocean' },
@@ -113,7 +113,7 @@ function DiagnosticShuffler() {
   useEffect(() => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ repeat: -1 });
-      
+
       cards.forEach((_, i) => {
         tl.to(`.shuffler-card`, {
           y: (index) => {
@@ -137,16 +137,16 @@ function DiagnosticShuffler() {
         }, `+=${1.7}`);
       });
     }, containerRef);
-    
+
     return () => ctx.revert();
   }, []);
 
   return (
     <div ref={containerRef} className="relative w-full h-full pt-12">
       {cards.map((card, i) => (
-        <div 
+        <div
           key={i}
-          className="shuffler-card absolute top-0 left-0 w-full bg-void border border-mist/10 rounded-2xl p-5 shadow-2xl"
+          className="shuffler-card absolute top-0 left-0 w-full bg-void border border-white/[0.06] rounded-2xl p-5 shadow-2xl"
           style={{
             transform: `translateY(${i * 60}px) scale(${1 - i * 0.05})`,
             opacity: 1 - i * 0.3,
@@ -171,7 +171,7 @@ function DiagnosticShuffler() {
 
 function StatCounter({ endValue, prefix = '', suffix = '', decimals = 0, useGrouping = false }: { endValue: number, prefix?: string, suffix?: string, decimals?: number, useGrouping?: boolean }) {
   const countRef = useRef<HTMLSpanElement>(null);
-  
+
   useEffect(() => {
     const ctx = gsap.context(() => {
       const obj = { val: 0 };
@@ -210,11 +210,11 @@ function TelemetryTypewriter() {
   const [text, setText] = useState('');
   const [copied, setCopied] = useState(false);
   const fullText = `→ charge.success { ref: HST_a4f2c... }\n→ transfer.queued { amount: 150000 }\n→ settlement.credit { batch: #0041 }`;
-  
+
   useEffect(() => {
     let i = 0;
     let timer: NodeJS.Timeout;
-    
+
     const typeWriter = () => {
       if (i < fullText.length) {
         setText(fullText.substring(0, i + 1));
@@ -228,7 +228,7 @@ function TelemetryTypewriter() {
         }, 3000);
       }
     };
-    
+
     timer = setTimeout(typeWriter, 1000);
     return () => clearTimeout(timer);
   }, []);
@@ -245,7 +245,7 @@ function TelemetryTypewriter() {
         {text}
         <span className="inline-block w-2 h-4 bg-pulse ml-1 animate-pulse align-middle"></span>
       </div>
-      <button 
+      <button
         onClick={handleCopy}
         className="absolute top-0 right-0 opacity-0 group-hover:opacity-100 transition-opacity bg-void/80 border border-ocean/30 rounded-md px-3 py-1.5 flex items-center gap-1.5 text-xs text-mist hover:text-chalk"
         aria-label="Copy code"
@@ -262,46 +262,46 @@ function TelemetryTypewriter() {
 
 function CursorProtocol() {
   const containerRef = useRef<HTMLDivElement>(null);
-  
+
   useEffect(() => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ repeat: -1, repeatDelay: 1 });
-      
+
       // Reset
       tl.set('.cursor', { x: 0, y: 150, opacity: 0 });
       tl.set('.step-1', { borderColor: 'rgba(184, 212, 220, 0.1)', color: 'var(--color-mist)' });
       tl.set('.step-2-status', { opacity: 0 });
       tl.set('.step-3-icon', { opacity: 0, scale: 0 });
       tl.set('.deploy-btn', { backgroundColor: 'transparent' });
-      
+
       // Enter
       tl.to('.cursor', { opacity: 1, duration: 0.3 });
-      
+
       // Step 1
       tl.to('.cursor', { x: 20, y: 20, duration: 0.6, ease: 'power2.inOut' });
       tl.to('.cursor', { scale: 0.9, duration: 0.1, yoyo: true, repeat: 1 });
       tl.to('.step-1', { borderColor: 'var(--color-ocean)', color: 'var(--color-chalk)', duration: 0.2 });
-      
+
       // Step 2
       tl.to('.cursor', { x: 20, y: 80, duration: 0.5, ease: 'power2.inOut', delay: 0.2 });
       tl.to('.cursor', { scale: 0.9, duration: 0.1, yoyo: true, repeat: 1 });
       tl.to('.step-2-status', { opacity: 1, duration: 0.2 });
-      
+
       // Step 3
       tl.to('.cursor', { x: 20, y: 140, duration: 0.5, ease: 'power2.inOut', delay: 0.2 });
       tl.to('.cursor', { scale: 0.9, duration: 0.1, yoyo: true, repeat: 1 });
       tl.to('.step-3-icon', { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(2)' });
-      
+
       // Deploy
       tl.to('.cursor', { x: 150, y: 200, duration: 0.6, ease: 'power2.inOut', delay: 0.3 });
       tl.to('.cursor', { scale: 0.9, duration: 0.1, yoyo: true, repeat: 1 });
       tl.to('.deploy-btn', { backgroundColor: 'var(--color-chalk)', color: 'var(--color-void)', duration: 0.2 });
-      
+
       // Exit
       tl.to('.cursor', { opacity: 0, duration: 0.3, delay: 0.5 });
-      
+
     }, containerRef);
-    
+
     return () => ctx.revert();
   }, []);
 
@@ -311,24 +311,24 @@ function CursorProtocol() {
         <div className="step-1 border border-mist/10 rounded-xl p-4 transition-colors flex items-center justify-between">
           <span className="font-mono text-sm">1. Generate API Keys</span>
         </div>
-        
+
         <div className="border border-mist/10 rounded-xl p-4 flex items-center justify-between text-mist">
           <span className="font-mono text-sm">2. Run Test Charge</span>
           <span className="step-2-status font-mono text-xs text-signal bg-signal/10 px-2 py-1 rounded">200 OK</span>
         </div>
-        
+
         <div className="border border-mist/10 rounded-xl p-4 flex items-center justify-between text-mist">
           <span className="font-mono text-sm">3. Go Live</span>
           <CheckCircle2 className="step-3-icon text-signal" size={18} />
         </div>
-        
+
         <div className="mt-4 flex justify-end">
           <div className="deploy-btn border border-chalk text-chalk font-sans font-bold text-xs px-6 py-2 rounded-full transition-colors">
             Deploy
           </div>
         </div>
       </div>
-      
+
       <div className="cursor absolute top-0 left-0 z-20 text-chalk drop-shadow-lg" style={{ pointerEvents: 'none' }}>
         <MousePointer2 size={24} fill="currentColor" />
       </div>

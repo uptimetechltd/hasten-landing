@@ -53,8 +53,8 @@ export function Footer() {
 
         </div>
 
-        <div className="border-t border-ocean/20 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 relative">
-          <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-ocean/40 to-transparent"></div>
+        <div className="border-t border-white/[0.06] pt-8 flex flex-col md:flex-row items-center justify-between gap-4 relative">
+          <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
 
           <div className="flex items-center gap-3">
             <div className="w-2 h-2 rounded-full bg-signal animate-pulse shadow-[0_0_8px_rgba(0,229,160,0.6)]"></div>

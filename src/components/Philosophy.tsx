@@ -12,7 +12,7 @@ export function Philosophy() {
     const ctx = gsap.context(() => {
       // Split text animation
       const elements = gsap.utils.toArray('.reveal-text');
-      
+
       gsap.fromTo(
         elements,
         { y: 20, opacity: 0 },
@@ -28,7 +28,7 @@ export function Philosophy() {
           },
         }
       );
-      
+
       // Parallax background
       gsap.to('.parallax-bg', {
         yPercent: 20,
@@ -49,14 +49,14 @@ export function Philosophy() {
     <section ref={sectionRef} className="relative py-40 bg-void overflow-hidden flex items-center justify-center min-h-[80vh]">
       {/* Parallax Background */}
       <div className="absolute inset-0 z-0">
-        <img 
-          src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2400&auto=format&fit=crop" 
-          alt="Fiber optic trails" 
+        <img
+          src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2400&auto=format&fit=crop"
+          alt="Fiber optic trails"
           className="parallax-bg w-full h-[120%] object-cover opacity-10 -top-[10%]"
           referrerPolicy="no-referrer"
         />
       </div>
-      
+
       <div className="scanlines z-0"></div>
 
       <div className="relative z-10 w-full max-w-5xl mx-auto px-6 md:px-12 text-center" ref={textRef}>
@@ -69,9 +69,9 @@ export function Philosophy() {
               "Getting out of the way."
             </span>
           </div>
-          
-          <div className="w-px h-16 bg-gradient-to-b from-ocean/50 to-transparent reveal-text"></div>
-          
+
+          <div className="w-px h-16 bg-gradient-to-b from-white/20 to-transparent reveal-text"></div>
+
           <div className="flex flex-col items-center gap-4">
             <span className="reveal-text font-sans text-mist text-lg md:text-xl">
               We focus on:

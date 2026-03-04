@@ -17,8 +17,8 @@ export function Navbar() {
     <>
       <nav
         className={`fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-5xl rounded-full transition-all duration-300 ${scrolled
-            ? 'bg-void/70 backdrop-blur-xl border border-ocean/20 shadow-[0_0_0_1px_rgba(0,196,222,0.25)] py-3 px-6'
-            : 'bg-transparent border-transparent py-4 px-6'
+          ? 'bg-void/70 backdrop-blur-xl border border-white/[0.08] shadow-lg shadow-black/20 py-3 px-6'
+          : 'bg-transparent border-transparent py-4 px-6'
           }`}
       >
         <div className="flex items-center justify-between">

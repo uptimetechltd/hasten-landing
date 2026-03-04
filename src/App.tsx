@@ -7,6 +7,7 @@ import { Protocol } from './components/Protocol';
 import { Pricing } from './components/Pricing';
 import { Footer } from './components/Footer';
 import { SplashScreen } from './components/SplashScreen';
+import { WaitlistSection } from './components/WaitlistSection';
 
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
@@ -24,6 +25,7 @@ export default function App() {
           <Philosophy />
           <Protocol />
           <Pricing />
+          <WaitlistSection />
         </main>
         <Footer />
       </div>

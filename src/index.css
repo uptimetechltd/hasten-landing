@@ -82,7 +82,7 @@ body {
 
 /* Hide scrollbar for clean look */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 5px;
 }
 
 ::-webkit-scrollbar-track {
